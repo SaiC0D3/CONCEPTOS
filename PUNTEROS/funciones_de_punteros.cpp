@@ -15,7 +15,7 @@ int* cambiar_direccion(int *); // La funcion es de tipo puntero 'int', es decir 
 
 int main() {
 
-    int *p = new int; // Al inicializar el puntero, el valor dentro de su direccion de meoria es una direccion aleatoria con un valor aleatorio
+    int *p = new int; // Al inicializar el puntero, el valor dentro de su direccion de meoria es una direccion aleatoria con un valor aleatorio (basura)
 
     cout << "\nEl valor dentro del puntero inicializado es: " << *p << ", en la direccion: " << p << endl; 
 
@@ -23,7 +23,7 @@ int main() {
 
     cout << "\nEl valor dentro del puntero asignado es: " << *p << ", en la misma direccion: " << p << endl; 
 
-    p = cambiar_direccion(p); // Se guarda en 'p' la direccion retornada por la funcion
+    p = cambiar_direccion(p); // Se guarda en 'p' la direccion retornada por la funcion (con el valor inciialziado en la funcion)
 
     cout << "\nEl nuevo valor dentro del puntero es: " << *p << ", en la nueva direccion (de a): " << p << endl; 
     
@@ -34,9 +34,9 @@ int main() {
 
 int* cambiar_direccion(int *p) {
 
-    int *a = new int;
+    int *a = new int; // Se genera una nueva direccion aleatoria con basura
 
-    *a = 200; // Valor dentro del puntero 'a'
+    *a = 200; // Valor dentro del puntero 'a' (para incializarlo)
 
     return a; // Se retorna la direccion de memoria de 'a' (= &(*a))
 }

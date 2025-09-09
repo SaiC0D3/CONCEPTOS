@@ -28,7 +28,7 @@ int main() {
 
     cout << "\nEl valor de 'a' es: " << a; 
 
-    cambiar_valor(a); // Mandamos 'a' para obtener su direccion de memoria en la funcion
+    cambiar_valor(a); // Mandamos 'a' para obtener su direccion de memoria en la funcion // Para la otra forma, se debe mandar &a
 
     cout << "\nEl nuevo valor de 'a' es: " << a << endl;
 
@@ -58,7 +58,8 @@ int main() {
 
 // OBS: los arreglos 'a[MAX]' ya se pasan por referencia (al declarar uno se crean espacios de memoria pero todos asigandos a una direccion incial)
 //      por lo que todo lo que se cambie de un arreglo en una funcion se cambia en otra que la llama
-void cambiar_valor(int &a) {
+void cambiar_valor(int &a) { // Al ser void, y recibir la direccion de a, lo que se cambie en la funcion s ecambia en donde se llama 
+    // Otra forma es definiendo el paramtro int *a para (sea void o no) cambiar su valor de manera global
 
     a = 300; // Cambiamos el valor dentro de la direccion de memoria recibida
 }

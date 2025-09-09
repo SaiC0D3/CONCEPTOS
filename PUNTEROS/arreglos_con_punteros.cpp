@@ -32,7 +32,7 @@ int main() {
     cout << "\nDireccion de memoria del arreglo: " << &arreglo << endl;
 
     for (int i = 0; i < MAX; i++) {
-        arreglo[i] = i * i; // Para acceder a las posisiones de memoria es de igual forma con [] y los indices
+        arreglo[i] = i * i; // Para acceder a las posiciones de memoria es de igual forma con [] y los indices
         cout << "\nDireccion de memoria del elemento " << i << ": " << &arreglo[i];
     }
 

@@ -18,16 +18,17 @@ void mostrar_matriz(int **);
 int main() {
 
     // Usamos 'calloc' para inicializar los elementos en 0
-    int **matriz = (int **) calloc(FILAS, sizeof(int)); // La variable 'matriz' es un doble puntero, primero asignamos espacio a las filas... 
+    int **matriz = (int **) calloc(FILAS, sizeof(int*)); // La variable 'matriz' es un doble puntero, primero asignamos espacio a las filas (de punteros simples)... 
     for (int i = 0; i < FILAS; i++) { 
-        matriz[i] = (int *) calloc(COLUMNAS, sizeof(int)); // ... Y por cada espacio de fila creado, asignamos memoria a las columnas
+        matriz[i] = (int *) calloc(COLUMNAS, sizeof(int)); // ... Y por cada espacio de fila creado, asignamos memoria a las columnas (de valores enteros)
     }
 
     for (int i = 0; i < FILAS; i++) {
         for (int j = 0; j < COLUMNAS; j++) {
-            if(i == j) {
+            if(i == j) { // Iniciaizamos la diagonal con 1
                 matriz[i][j] = 1;
-            } // No hace falta el 'else {matriz[i][j] = 0;} al haberlos inicializadas ya en 0
+            } 
+            // No hace falta el 'else {matriz[i][j] = 0;} al haberlos inicializadas ya en 0
         }
     }
     
